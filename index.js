@@ -3,6 +3,10 @@
  */
 var colors = require('./colors')
 
+function normalizeName(name) {
+  return name.toLowerCase().replace(/grey/g, 'gray')
+}
+
 var cssColors = colors.filter(function(color){
   return !! color.css
 })
@@ -34,9 +38,9 @@ module.exports = function(name) {
 
 module.exports.get = function(name) {
   name = name || ''
-  name = name.trim().toLowerCase()
+  name = normalizeName(name.trim())
   return colors.filter(function(color){
-    return color.name.toLowerCase() === name
+    return normalizeName(color.name) === name
   }).pop()
 }
 
@@ -61,9 +65,9 @@ module.exports.all = module.exports.get.all = function() {
 module.exports.get.css = function(name) {
   if (!name) return cssColors
   name = name || ''
-  name = name.trim().toLowerCase()
+  name = normalizeName(name.trim())
   return cssColors.filter(function(color){
-    return color.name.toLowerCase() === name
+    return normalizeName(color.name) === name
   }).pop()
 }
 
@@ -72,8 +76,8 @@ module.exports.get.css = function(name) {
 module.exports.get.vga = function(name) {
   if (!name) return vgaColors
   name = name || ''
-  name = name.trim().toLowerCase()
+  name = normalizeName(name.trim())
   return vgaColors.filter(function(color){
-    return color.name.toLowerCase() === name
+    return normalizeName(color.name) === name
   }).pop()
 }

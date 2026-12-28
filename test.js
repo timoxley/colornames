@@ -31,3 +31,11 @@ test('meta data about a color', function(t) {
     vga: true
   })
 })
+
+test('accepts both gray and grey spellings', function(t) {
+  t.plan(4)
+  t.equal(toHex(' Grey '), '#808080')
+  t.equal(toHex('lightgray'), '#D3D3D3')
+  t.equal(toHex.get.css('darkgrey'), toHex.get.css('darkgray'))
+  t.equal(toHex.get.vga('grey'), toHex.get.vga('gray'))
+})
